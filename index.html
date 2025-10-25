@@ -1,0 +1,70 @@
+<!-- Underweight = less than 18.5;
+Normal weight = 18.5-24.9;
+Overweight = 25-29.9;
+Obesity = 30-35;
+Severe obesity = 35 and over. -->
+
+<!-- Divide your weight (in kilograms) by your height (in meters).
+
+Divide the answer by your height again to get your BMI.
+
+That is the body mass index formula. Expressed differently, it is:
+
+BMI = weight / height² -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div
+      class="w-[30%] mt-40 m-auto border-2 border-neutral-300 p-3 text-center rounded-lg cursor-default"
+    >
+      <h1 class="text-black text-3xl font-semibold mb-4">BMI Calculator</h1>
+      <p class="text-slate-600 tet-2xl">Calculate your Bio Mass Index.</p>
+      <div class="flex justify-between items-center p-3 gap-3">
+        <div class="flex gap-2 items-center justify-center">
+          <input
+            class="w-full border-2 mb-2 p-2 rounded-lg border-neutral-300 border-2 outline-0 focus:border-2 focus:border-violet-400 focus:ring-4 focus:ring-violet-200"
+            type="text"
+            id="input1"
+            placeholder="Enter height"
+          />
+          <label class="" id="labelM">m</label>
+        </div>
+        <div class="flex gap-2 items-center justify-center">
+          <input
+            class="w-full border-2 mb-2 p-2 rounded-lg border-neutral-300 border-2 outline-0 focus:border-2 focus:border-violet-400 focus:ring-4 focus:ring-violet-200"
+            type="text"
+            id="input2"
+            placeholder="Enter weight"
+          />
+          <label class="" id="labelKg">kg</label>
+        </div>
+      </div>
+
+      <button
+        onclick="calculate()"
+        id="calculate"
+        class="px-6 py-2 rounded-lg text-white bg-black"
+      >
+        Calculate
+      </button>
+    </div>
+
+    <div
+      id="resultDiv"
+      class="hidden w-[30%] mt-10 m-auto bg-violet-200 border-2 border-violet-200 p-3 text-center rounded-lg cursor-default"
+    >
+      <h1 class="text-2xl font-bold">
+        Your BMI is <span id="resultDisplay"></span>
+      </h1>
+      <p id="resultStatement"></p>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
